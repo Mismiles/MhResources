@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Pharmacy Resource Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23005eb8'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#005eb8;--navy:#003087;--ink:#10243a;--muted:#4c6272;--paper:#eef2f5;--white:#fff;--line:#d3dde6;--focus:#ffdd00;--red:#b3261e;--green:#006747}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:16px/1.45 "Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:progress;opacity:.6}
+:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:var(--white)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-top:14px}
+h1{font-size:1.35rem;padding-bottom:12px}
+.tabs{display:flex;gap:4px}
+.tabs button{background:transparent;border:0;color:var(--white);padding:10px 16px;border-radius:8px 8px 0 0;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--paper);color:var(--navy)}
+main.wrap{padding-top:18px;padding-bottom:48px}
+.notice{background:#fff4c2;border-left:5px solid #b58100;padding:10px 14px;border-radius:4px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.field{width:100%;background:var(--white);border:2px solid var(--line);border-radius:8px;padding:10px 12px}
+.field:focus{border-color:var(--blue)}
+#search{font-size:1.25rem;padding:14px 16px;border-color:var(--blue)}
+.hint{color:var(--muted);font-size:.85rem;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--white);border:2px solid var(--line);border-radius:99px;padding:6px 14px;display:flex;align-items:center;gap:8px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.section{margin-top:22px}
+.section h2{font-size:1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.columns{columns:3 300px;column-gap:16px}
+.columns .section{break-inside:avoid;margin:22px 0 0}
+.list{list-style:none;background:var(--white);border-radius:8px;overflow:hidden;border-left:8px solid var(--c,var(--blue))}
+.row{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row a{flex:1;min-width:0;display:block;padding:10px 12px;text-decoration:none;color:inherit}
+.row a:hover,.row.top a{background:#e3eefa}
+.row strong{display:block;color:var(--blue)}
+.row span{display:block;color:var(--muted);font-size:.87rem;overflow-wrap:anywhere}
+.icon{background:transparent;border:0;border-left:1px solid var(--line);width:46px;flex:none;color:var(--muted);display:grid;place-items:center}
+.icon:hover{background:var(--paper);color:var(--blue)}
+.icon[aria-pressed="true"]{color:var(--blue)}
+.icon[aria-pressed="true"] svg{fill:currentColor}
+.empty{background:var(--white);border-radius:8px;padding:22px;margin-top:18px}
+.primary,.secondary,.danger{border-radius:8px;padding:10px 18px;font-weight:700;border:2px solid transparent}
+.primary{background:var(--green);color:var(--white)}
+.secondary{background:var(--white);border-color:var(--blue);color:var(--blue)}
+.danger{background:var(--white);border-color:var(--red);color:var(--red)}
+.danger.armed{background:var(--red);color:var(--white)}
+.editor{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--white);border-radius:10px;padding:18px}
+.panel h2{font-size:1.15rem;margin-bottom:12px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+label small{font-weight:400;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#message{margin-top:12px;font-weight:700}
+#message.error{color:var(--red)}
+#message.ok{color:var(--green)}
+#pickList{max-height:60vh;overflow:auto;margin-top:12px;border:1px solid var(--line)}
+@media (max-width:760px){.editor{grid-template-columns:1fr}.hint{display:none}}
+@media (prefers-reduced-motion:no-preference){.tabs button,.chip{transition:background-color .12s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Pharmacy Resource Hub</h1>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabFind" aria-controls="find" aria-selected="true">Find resources</button>
+      <button role="tab" id="tabEdit" aria-controls="editView" aria-selected="false">Add or edit resource</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" id="notice" role="status" hidden>
+    <span id="noticeText"></span>
+    <button class="secondary" id="retry" type="button" hidden>Try again</button>
+  </div>
+
+  <section id="find" role="tabpanel" aria-labelledby="tabFind">
+    <input class="field" id="search" type="search" placeholder="Search resources" aria-label="Search resources" autocomplete="off">
+    <p class="hint">Press Enter to open the highlighted result. Press / to search and Esc to clear.</p>
+    <div class="chips" id="chips" aria-label="Categories"></div>
+    <div id="results" aria-live="polite"></div>
+  </section>
+
+  <section id="editView" role="tabpanel" aria-labelledby="tabEdit" hidden>
+    <div class="editor">
+      <form class="panel" id="form" novalidate>
+        <h2 id="formTitle">Add a resource</h2>
+        <label for="name">Name</label>
+        <input class="field" id="name" maxlength="120" autocomplete="off">
+        <label for="url">Link</label>
+        <input class="field" id="url" type="url" maxlength="2000" placeholder="https://" autocomplete="off">
+        <label for="category">Category <small>(choose one or type a new one)</small></label>
+        <input class="field" id="category" list="categories" maxlength="60" autocomplete="off">
+        <datalist id="categories"></datalist>
+        <label for="description">Description <small>(optional)</small></label>
+        <input class="field" id="description" maxlength="300" autocomplete="off">
+        <label for="passcode">Team passcode</label>
+        <input class="field" id="passcode" type="password" autocomplete="off">
+        <div class="actions">
+          <button class="primary" id="save" type="submit">Add resource</button>
+          <button class="secondary" id="reset" type="button">Clear form</button>
+          <button class="danger" id="delete" type="button" hidden>Delete</button>
+        </div>
+        <p id="message" role="status"></p>
+      </form>
+      <div class="panel">
+        <h2>Change an existing resource</h2>
+        <input class="field" id="pickSearch" type="search" placeholder="Search to edit or delete" aria-label="Search resources to edit" autocomplete="off">
+        <ul class="list" id="pickList"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Paste the Google Apps Script web app address between the quotes (it ends in /exec).
+const API_URL = 'https://script.google.com/macros/s/AKfycbxrzydKlYMhYaUUve3JgIRvqI2GRrd-hpKxPzk_vtU96XCRKxkBD19zeBqBOxAYrXIPCw/exec';
+
+// Shown only until the Google Sheet has been read at least once.
+// Columns: name, category, link, description.
+const STARTER = /*STARTER*/[
+["BNF","Medicines information","https://bnf.nice.org.uk/drugs/","British National Formulary drug monographs"],
+["Toxbase","Medicines information","https://www.toxbase.org/login/?ReturnUrl=/","UK poisons information database"],
+["Medscape Interaction Checker","Medicines information","https://reference.medscape.com/drug-interactionchecker","Check interactions between medicines"],
+["Medicines in Pregnancy","Medicines information","https://www.medicinesinpregnancy.org/","Information on medicine use in pregnancy"],
+["Clozaril","Clozapine","https://www.clozaril.co.uk/scrLogon.asp","Clozaril monitoring service sign-in"],
+["Denzapine","Clozapine","https://www.denzapine.co.uk/login","Denzapine monitoring system sign-in"],
+["ZTAS","Clozapine","https://www.ztas.com/logon/logon.asp","Zaponex Treatment Access System sign-in"],
+["HDAT Calculator","Antipsychotics","https://hdat.co.uk/","High dose antipsychotic therapy calculator"],
+["TEWV Depot Switching Guide","Antipsychotics","https://www.tewv.nhs.uk/wp-content/uploads/2021/11/Depot-Antipsychotics-Long-Acting-Injectables-Guidance-for-Prescribing-Administration-and-Medicines-Management.pdf","Depot and long-acting injectable antipsychotic guidance (PDF)"],
+["Psychiatrienet Switching Guides","Antipsychotics","https://psychiatrienet.nl/","Guides for switching psychiatric medicines"],
+["EMIS for Bloods","Ward systems","https://erequesting.pat.nhs.uk/review/login.aspx?","Blood test results sign-in"],
+["E-Prescribing Ward Overview","Ward systems","https://drugadminlive.customer.civica.com/Ward","Electronic prescribing ward view"],
+["Compliance Aid Stability Tool","Tools","https://sps.nhs.uk/home/tools/medicines-in-compliance-aids-stability-tool/","SPS: stability of medicines in compliance aids"],
+["Refrigerated Medicines Stability Tool","Tools","https://sps.nhs.uk/home/tools/refrigerated-medicines-stability-tool/","SPS: stability of fridge medicines stored out of the fridge"],
+["Medicines Supply Tool","Tools","https://sps.nhs.uk/home/tools/medicines-supply-tool/","SPS: medicine supply problems (sign-up required)"],
+["Med Rec Text Formatter","Tools","https://tiny.cc/Medrec","Format medicines reconciliation text"]
+]/*END*/;
+
+const CACHE_KEY = 'pharmacyHub.resources';
+const PASS_KEY = 'pharmacyHub.passcode';
+const PIN_KEY = 'pharmacyHub.pins';
+const COLOURS = ['#005eb8','#7c2855','#00857a','#c4600c','#5b4a9e','#2f7d32','#a8195a','#4c6272'];
+const PIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 7 3 4v2H6v-2l3-4zM12 16v5"/></svg>';
+const PENCIL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>';
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+// Browser storage can be blocked; the page works without it.
+const store = {
+  get(area, key) { try { return window[area].getItem(key); } catch { return null; } },
+  set(area, key, value) { try { window[area].setItem(key, value); } catch {} },
+  remove(area, key) { try { window[area].removeItem(key); } catch {} }
+};
+
+let resources = [];
+// Pins belong to this browser only; they are never sent to the sheet.
+function readPins() {
+  try {
+    const saved = JSON.parse(store.get('localStorage', PIN_KEY));
+    return new Set(Array.isArray(saved) ? saved : []);
+  } catch { return new Set(); }
+}
+let pins = readPins();
+let category = '';
+let editingId = null;
+let duplicateAccepted = '';
+let saving = false;
+let version = 0;      // rises on every save, so an older load cannot overwrite it
+let lastLoad = 0;
+let live = false;     // true once the list shown came from the sheet
+
+const isSafe = r => r && typeof r.name === 'string' && /^https:\/\/[^\s]+$/i.test(r.url);
+const categoryNames = () => [...new Set(resources.map(r => r.category))].sort((a, b) => a.localeCompare(b));
+const colourOf = name => COLOURS[Math.max(0, categoryNames().indexOf(name)) % COLOURS.length];
+const byName = (a, b) => a.name.localeCompare(b.name);
+
+// Every word typed must match; name matches come first.
+function search(list, query) {
+  const q = query.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const rank = r => {
+    const name = r.name.toLowerCase();
+    return name.startsWith(q) ? 0 : name.includes(q) ? 1 : 2;
+  };
+  return list
+    .filter(r => {
+      const text = `${r.name} ${r.category} ${r.description} ${r.url}`.toLowerCase();
+      return words.every(w => text.includes(w));
+    })
+    .sort((a, b) => (q ? rank(a) - rank(b) : 0) || byName(a, b));
+}
+
+function togglePin(id) {
+  if (!pins.delete(id)) pins.add(id);
+  store.set('localStorage', PIN_KEY, JSON.stringify([...pins]));
+  renderFind();
+  document.querySelector(`[data-pin="${CSS.escape(id)}"]`)?.focus();
+}
+
+function iconButton(label, icon, onclick) {
+  const button = el('button', { type: 'button', className: 'icon', title: label, innerHTML: icon, onclick });
+  button.setAttribute('aria-label', label);
+  return button;
+}
+
+function row(r) {
+  const link = el('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' },
+    el('strong', { textContent: r.name }),
+    el('span', { textContent: r.description || new URL(r.url).hostname }));
+  const pinned = pins.has(r.id);
+  const pin = iconButton(`${pinned ? 'Unpin' : 'Pin'} ${r.name}`, PIN, () => togglePin(r.id));
+  pin.setAttribute('aria-pressed', String(pinned));
+  pin.dataset.pin = r.id;
+  return el('li', { className: 'row' }, link, pin, iconButton(`Edit ${r.name}`, PENCIL, () => startEdit(r)));
+}
+
+function section(title, list, colour) {
+  const heading = el('h2', {}, title);
+  const ul = el('ul', { className: 'list' }, ...list.map(row));
+  ul.style.setProperty('--c', colour);
+  return el('div', { className: 'section' }, heading, ul);
+}
+
+function renderFind() {
+  const names = categoryNames();
+  if (category && !names.includes(category)) category = '';
+
+  $('chips').replaceChildren(...['', ...names].map(name => {
+    const chip = el('button', { type: 'button', className: 'chip' });
+    if (name) {
+      const dot = el('i', { className: 'dot' });
+      dot.style.setProperty('--c', colourOf(name));
+      chip.append(dot);
+    }
+    chip.append(name || 'All');
+    chip.setAttribute('aria-pressed', String(category === name));
+    chip.onclick = () => { category = category === name ? '' : name; renderFind(); };
+    return chip;
+  }));
+
+  const query = $('search').value;
+  const shown = search(resources.filter(r => !category || r.category === category), query);
+  const results = $('results');
+
+  if (!shown.length) {
+    const add = el('button', { type: 'button', className: 'secondary', textContent: 'Add a resource', onclick: () => { startAdd(); $('name').value = query.trim(); } });
+    results.replaceChildren(el('div', { className: 'empty' },
+      el('p', { textContent: resources.length ? 'No resources match. Try fewer words or choose All.' : 'There are no resources yet.' }),
+      el('div', { className: 'actions' }, add)));
+  } else {
+    const pinned = shown.filter(r => pins.has(r.id));
+    const others = shown.filter(r => !pins.has(r.id));
+    const parts = [];
+    if (pinned.length) parts.push(section('Pinned', pinned, '#ffb81c'));
+    if (query.trim()) {
+      if (others.length) {
+        const title = pinned.length ? 'Other results' : `${others.length} ${others.length === 1 ? 'result' : 'results'}`;
+        parts.push(section(title, others, category ? colourOf(category) : COLOURS[0]));
+      }
+    } else {
+      parts.push(el('div', { className: 'columns' }, ...(category ? [category] : names)
+        .map(name => [name, others.filter(r => r.category === name)])
+        .filter(([, list]) => list.length)
+        .map(([name, list]) => section(name, list, colourOf(name)))));
+    }
+    results.replaceChildren(...parts);
+    if (query.trim()) results.querySelector('.row').classList.add('top');
+  }
+}
+
+function renderPickList() {
+  const list = search(resources, $('pickSearch').value);
+  $('pickList').replaceChildren(...list.map(r => el('li', { className: 'row' },
+    el('a', { href: '#edit', onclick: e => { e.preventDefault(); startEdit(r); } },
+      el('strong', { textContent: r.name }), el('span', { textContent: r.category })))));
+  $('categories').replaceChildren(...categoryNames().map(value => el('option', { value })));
+}
+
+function render() { renderFind(); renderPickList(); }
+
+function showTab(name) {
+  const editing = name === 'edit';
+  $('find').hidden = editing;
+  $('editView').hidden = !editing;
+  $('tabFind').setAttribute('aria-selected', String(!editing));
+  $('tabEdit').setAttribute('aria-selected', String(editing));
+  history.replaceState(null, '', editing ? '#edit' : location.pathname + location.search);
+}
+
+function say(text, kind = '') {
+  $('message').textContent = text;
+  $('message').className = kind;
+}
+
+function resetDelete() {
+  $('delete').textContent = 'Delete';
+  $('delete').classList.remove('armed');
+}
+
+function fillForm(r) {
+  editingId = r ? r.id : null;
+  duplicateAccepted = '';
+  $('name').value = r ? r.name : '';
+  $('url').value = r ? r.url : '';
+  $('category').value = r ? r.category : '';
+  $('description').value = r ? r.description : '';
+  $('formTitle').textContent = r ? `Edit ${r.name}` : 'Add a resource';
+  $('save').textContent = r ? 'Save changes' : 'Add resource';
+  $('reset').textContent = r ? 'Cancel editing' : 'Clear form';
+  $('delete').hidden = !r;
+  resetDelete();
+  say('');
+}
+
+function startAdd() { fillForm(null); showTab('edit'); $('name').focus(); }
+
+function startEdit(r) {
+  if (saving) return;
+  if (!live) {
+    fillForm(null);
+    showTab('edit');
+    say('Editing is available once the list has loaded from the Google Sheet.', 'error');
+    return;
+  }
+  fillForm(r);
+  showTab('edit');
+  $('name').focus({ preventScroll: true });
+  $('form').scrollIntoView({ block: 'nearest' });
+}
+
+function notice(text, canRetry = false) {
+  $('notice').hidden = !text;
+  $('noticeText').textContent = text;
+  $('retry').hidden = !canRetry;
+}
+
+async function call(body) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    // A plain text body keeps this a "simple" request, which Apps Script accepts.
+    const response = await fetch(API_URL, body
+      ? { method: 'POST', body: JSON.stringify(body), signal: controller.signal }
+      : { signal: controller.signal, cache: 'no-store' });
+    const data = await response.json();
+    if (data.ok && !Array.isArray(data.resources)) throw new Error('Unexpected reply');
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function accept(list) {
+  resources = list.filter(isSafe);
+  live = true;
+  lastLoad = Date.now();
+  store.set('localStorage', CACHE_KEY, JSON.stringify(resources));
+  notice('');
+  render();
+}
+
+async function load() {
+  if (!API_URL) {
+    notice('Not connected to the Google Sheet yet, so this is the starter list and editing is off.');
+    return;
+  }
+  const started = version;
+  try {
+    const data = await call();
+    if (!data.ok) throw new Error(data.error);
+    if (started === version) accept(data.resources);
+  } catch {
+    if (started === version) {
+      notice('Could not reach the Google Sheet. The list shown may be out of date.', true);
+    }
+  }
+}
+
+async function send(action, resource, done) {
+  if (!live) return say('Editing is available once the list has loaded from the Google Sheet.', 'error');
+  const passcode = $('passcode').value;
+  if (!passcode) { $('passcode').focus(); return say('Enter the team passcode.', 'error'); }
+  saving = true;
+  $('save').disabled = $('delete').disabled = $('reset').disabled = true;
+  say('Saving to the Google Sheet...');
+  try {
+    const data = await call({ action, passcode, id: editingId, resource });
+    if (!data.ok) {
+      if (data.error === 'Wrong passcode.') {
+        store.remove('sessionStorage', PASS_KEY);
+        $('passcode').value = '';
+        $('passcode').focus();
+      }
+      say(data.error, 'error');
+      return;
+    }
+    version++;
+    store.set('sessionStorage', PASS_KEY, passcode);
+    accept(data.resources);
+    fillForm(null);
+    say(done, 'ok');
+  } catch {
+    say('No reply from the Google Sheet, so the change may not have saved. Reload the page and check before trying again.', 'error');
+  } finally {
+    saving = false;
+    $('save').disabled = $('delete').disabled = $('reset').disabled = false;
+  }
+}
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  if (saving) return;
+  resetDelete();
+  const resource = {
+    name: $('name').value.trim(),
+    url: $('url').value.trim(),
+    category: $('category').value.trim() || 'Other',
+    description: $('description').value.trim()
+  };
+  if (!resource.name) { $('name').focus(); return say('Enter a name.', 'error'); }
+  if (resource.url && !resource.url.includes('://')) {
+    resource.url = 'https://' + resource.url;
+    $('url').value = resource.url;
+  }
+  if (!isSafe(resource)) { $('url').focus(); return say('Enter a link that starts with https:// and has no spaces.', 'error'); }
+  // Reuse an existing category's spelling.
+  resource.category = categoryNames().find(c => c.toLowerCase() === resource.category.toLowerCase()) || resource.category;
+  const key = u => u.toLowerCase().replace(/\/+$/, '');
+  const twin = resources.find(r => r.id !== editingId && key(r.url) === key(resource.url));
+  if (twin && duplicateAccepted !== resource.url) {
+    duplicateAccepted = resource.url;
+    $('save').textContent = 'Save anyway';
+    return say(`"${twin.name}" already uses this link. Press Save anyway to keep both.`, 'error');
+  }
+  send(editingId ? 'update' : 'add', resource, editingId ? `Saved ${resource.name}.` : `Added ${resource.name}.`);
+};
+
+$('delete').onclick = () => {
+  const button = $('delete');
+  if (!button.classList.contains('armed')) {
+    button.classList.add('armed');
+    button.textContent = 'Confirm delete';
+    return say('Press Confirm delete to remove this resource for everyone.', 'error');
+  }
+  const target = resources.find(r => r.id === editingId);
+  send('delete', undefined, target ? `Deleted ${target.name}.` : 'Deleted.');
+};
+
+$('reset').onclick = () => fillForm(null);
+$('url').oninput = () => { if (duplicateAccepted) { duplicateAccepted = ''; $('save').textContent = editingId ? 'Save changes' : 'Add resource'; } };
+$('tabFind').onclick = () => { showTab('find'); $('search').focus(); };
+$('tabEdit').onclick = () => showTab('edit');
+$('retry').onclick = () => { notice('Loading...'); load(); };
+$('search').oninput = renderFind;
+$('pickSearch').oninput = renderPickList;
+
+$('search').onkeydown = e => {
+  if (e.key === 'Enter') {
+    const top = $('search').value.trim() && document.querySelector('#results .row.top a');
+    if (top) window.open(top.href, '_blank', 'noopener,noreferrer');
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    $('search').value = '';
+    renderFind();
+  }
+};
+
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    showTab('find');
+    $('search').focus();
+  }
+});
+
+// Keep pins in step across tabs of the same browser.
+window.addEventListener('storage', e => {
+  if (e.key === PIN_KEY || e.key === null) { pins = readPins(); renderFind(); }
+});
+
+// Pick up colleagues' changes when someone returns to an open page.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !saving && Date.now() - lastLoad > 60000) load();
+});
+
+function start() {
+  let cached = null;
+  try { cached = JSON.parse(store.get('localStorage', CACHE_KEY)); } catch {}
+  resources = Array.isArray(cached) && API_URL
+    ? cached.filter(isSafe)
+    : STARTER.map(([name, category, url, description], i) => ({ id: `r${String(i + 1).padStart(2, '0')}`, name, category, url, description }));
+  $('passcode').value = store.get('sessionStorage', PASS_KEY) || '';
+  render();
+  if (location.hash === '#edit') showTab('edit');
+  else if (matchMedia('(pointer: fine)').matches) $('search').focus();
+  load();
+}
+start();
+</script>
+</body>
+</html>
